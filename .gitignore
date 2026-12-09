@@ -1,0 +1,19 @@
+# ambiente:
+.venv/
+.env
+
+# lixo:
+__pycache__/
+.ipynb_checkpoints/
+
+# dados:
+data/raw/
+data/processed/*
+
+# exceções:
+!data/processed/resumo_filmes.csv
+!data/processed/contagem_aspectos.csv
+!data/processed/gabarito.csv
+!data/processed/gemini_aspects_50_v1.csv
+!data/processed/gemini_aspects_movies.csv
+!data/processed/amostra_filmes.csv

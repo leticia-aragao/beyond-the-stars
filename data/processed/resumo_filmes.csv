@@ -1,0 +1,6 @@
+,media,desvio,roberta_negative,roberta_neutral,roberta_positive,plot_critica,nota_acting,nota_characters,nota_cinematography,nota_direction,nota_plot,nota_soundtrack
+12-angry-men,4.8,0.45,0.23,0.18,0.59,0.03,0.99,0.88,1.0,1.0,0.95,1.0
+everything-everywhere-all-at-once,3.98,1.34,0.24,0.26,0.5,0.29,0.94,0.54,0.81,0.49,0.36,1.0
+solaris,4.33,0.88,0.18,0.36,0.46,0.18,0.74,0.78,0.92,0.71,0.56,1.0
+the-empire-strikes-back,4.77,0.45,0.1,0.19,0.71,0.03,0.92,0.84,0.93,0.92,0.88,1.0
+war-and-peace,3.1,0.97,0.29,0.37,0.34,0.63,0.39,-0.02,0.88,0.23,-0.41,0.35

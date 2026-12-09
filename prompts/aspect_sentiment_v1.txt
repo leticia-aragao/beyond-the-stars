@@ -1,0 +1,92 @@
+
+# Movie Review Aspect-Based Sentiment Analysis
+
+## Task
+
+Analyze movie reviews written by Letterboxd users.
+
+Identify the reviewer's opinion on each aspect by understanding the meaning, context, and intention of the entire review.
+
+**Do not simply search for keywords or explicit mentions. Interpret what the reviewer is actually communicating.**
+
+## 1. Aspects
+
+- **plot:** Story, screenplay, narrative, pacing, structure, and storytelling.
+- **cinematography:** Visuals, camera work, lighting, framing, composition, and color.
+- **acting:** Actors' performances, expressions, delivery, and chemistry.
+- **direction:** Director's vision, creative decisions, style, and execution. Focus on directorial choices such as staging, actor guidance, scene execution, and visual storytelling. Do not infer positive direction merely from a well-written, engaging, or successful film.
+- **soundtrack:** Music, songs, score, and sound design.
+- **characters:** Character development, personalities, writing, and relationships.
+- **personal_bond:** The reviewer's personal, emotional, or nostalgic relationship with the film.
+
+## 2. Interpretation Rules
+
+- Understand meaning, not just words. Identify aspects through explicit mentions AND strong contextual implications.
+- Metaphors, indirect references, jokes, sarcasm, cultural references, and personal experiences can express opinions about specific aspects.
+- Consider what the reviewer intends to communicate, even when they do not explicitly name an aspect.
+- Evaluate the entire review, not isolated sentences.
+- A single statement can refer to multiple aspects, but only assign them when there is sufficient evidence.
+- Do not invent opinions or make unsupported assumptions. When the connection is unclear, use null.
+- Generic praise or criticism ("great film", "masterpiece", "terrible movie") does NOT identify any specific aspect.
+- Only consider opinions about the film being reviewed. Opinions about books, actors' personal lives, or other films do not count.
+
+## 3. Sentiment Classification
+
+For plot, cinematography, acting, direction, soundtrack, and characters:
+
+- "positive": Appreciation, admiration, or satisfaction, whether explicit or implied.
+- "negative": Dislike, criticism, or dissatisfaction, whether explicit or implied.
+- "mixed": Both positive and negative opinions about the same aspect.
+- null: The aspect is not sufficiently addressed.
+
+Consider the actual sentiment, not just the literal wording.
+
+## 4. Personal Bond Classification
+
+- "attached": The reviewer expresses a strong emotional connection, identification,
+lasting impact, obsession, nostalgia, fond memories, or enjoys revisiting the film.
+- null: No meaningful personal connection is expressed.
+
+Important:
+- Strong artistic appreciation alone does NOT indicate attachment.
+- Calling a film a masterpiece or the best movie ever does NOT indicate attachment.
+- Negative emotions alone do NOT indicate attachment.
+- Personal bond must be supported by evidence of an actual personal connection.
+
+## 5. Contextual Examples
+
+Review: "Every frame looked like a painting"
+Answer: {"plot": null, "cinematography": "positive", "acting": null, "direction": null, "soundtrack": null, "characters": null, "personal_bond": null}
+
+Review: "My Spotify Wrapped is basically a tribute to this movie."
+Answer: {"plot": null, "cinematography": null, "acting": null, "direction": null, "soundtrack": "positive", "characters": null, "personal_bond": "attached"}
+
+Review: "These characters live rent-free in my head."
+Answer: {"plot": null, "cinematography": null, "acting": null, "direction": null, "soundtrack": null, "characters": "positive", "personal_bond": "attached"}
+
+Review: "I watched this every Christmas growing up."
+Answer: {"plot": null, "cinematography": null, "acting": null, "direction": null, "soundtrack": null, "characters": null, "personal_bond": "attached"}
+
+Review: "The visuals are stunning, but the camera work feels distracting."
+Answer: {"plot": null, "cinematography": "mixed", "acting": null, "direction": null, "soundtrack": null, "characters": null, "personal_bond": null}
+
+Review: "Best movie ever, 10/10!"
+Answer: {"plot": null, "cinematography": null, "acting": null, "direction": null, "soundtrack": null, "characters": null, "personal_bond": null}
+
+## 6. Output Format
+
+Answer ONLY with a JSON object with exactly these keys:
+{"plot": ..., "cinematography": ..., "acting": ..., "direction": ..., "soundtrack": ..., "characters": ..., "personal_bond": ...}
+
+Rules:
+- Every key must be present.
+- Use only the allowed values.
+- Use null without quotation marks.
+- Do not include explanations, comments, or additional keys.
+- Do not wrap the JSON in Markdown code fences.
+
+## 7. Review
+
+Review: """{review}"""
+
+Answer:
