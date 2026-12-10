@@ -101,7 +101,7 @@ with aba_filmes:
 
         st.markdown("**Nota por aspecto** (de -1, só críticas, a +1, só elogios)")
         st.dataframe(notas.style.format("{:.2f}", na_rep="—"))
-        st.caption("— = menos de 10 menções: dado insuficiente. Opiniões lidas por um LLM "
+        st.caption("— (None) = menos de 10 menções: dado insuficiente. Opiniões lidas por um LLM "
                    "(gemini-3.5-flash-lite) em 190 reviews por filme.")
 
         st.image(str(RAIZ / "reports/figures/heatmap_aspectos.png"), width=700,
